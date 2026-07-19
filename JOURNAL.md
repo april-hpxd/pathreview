@@ -1,0 +1,190 @@
+# PathReview — Contribution Journal
+
+## Week 7 — Issue Selection & Setup
+
+**Contributor:** aruslanova@knox.edu  
+**Date:** 2026-07-19
+
+**Issue link:** https://github.com/ascherj/pathreview/issues/106
+
+**Issue title:** Shared test fixture for a sample user profile is missing from `tests/fixtures/`
+
+**Tier:** ☑ Tier 1  ☐ Tier 2  ☐ Tier 3
+
+### Problem Summary
+
+The repository has **no `tests/fixtures/` directory at all**. A shared JSON fixture describing a sample portfolio was supposed to be at `tests/fixtures/sample_profiles/basic_profile.json`, which the evaluation runner (`scripts/run_evals.py`) references in a TODO. Without this fixture, the eval pipeline has no committed golden input for testing. Restoring a realistic fixture containing a GitHub username, a resume, and two repositories — shaped like the real `Profile`, `IngestedSource`, and repo-metadata objects — will give integration tests and the eval runner a stable, testable golden input to exercise the ingestion → RAG pipeline against.
+
+**Branch name:** `test/106-restore-sample-profile-fixture`
+
+**Setup confirmation:** ☐ App runs locally at localhost:5173
+
+**Cohort ledger:** ☐ Issue added to cohort ledger
+
+---
+
+## Checklist: Is This Issue Right for Me?
+
+### Part 1 — Understanding the Issue
+
+**Can I explain what this issue is asking for in my own words?**
+
+  **Yes.** The repository's `tests/fixtures/` directory is missing. The fixture file `basic_profile.json` that the eval runner's TODO references does not exist — and neither do the directories that would contain it. I must create the directory structure and restore (or author) a realistic JSON sample portfolio with:
+- One GitHub username
+- A resume (filename + text)
+- Two repositories with realistic metadata (language, star count, README content, pushed_at timestamp, etc.)
+
+The fixture should match the shape the real domain objects expect (`Profile`, `IngestedSource`, `RepoAnalyzer` input keys).
+
+**Do I understand which part of the app is affected?**
+
+  **Yes.** This affects:
+- **Test infrastructure** — the entire `tests/fixtures/` tree is new.
+- **Evaluation pipeline** — `scripts/run_evals.py` has a TODO that says "Load benchmark portfolios from `tests/fixtures/sample_profiles/`".
+- **Core models** — the fixture must align with `core/models/profile.py`, `core/models/ingested_source.py`, and the repo-parser contracts in `ingestion/parsers/repo_analyzer.py`.
+- **Possibly `tests/conftest.py`** — if I add a loader fixture to match the existing `sample_resume_text` / `sample_readme_text` style.
+
+**Do I understand what "done" looks like?**
+
+  **Yes.** Done means:
+1. The directory `tests/fixtures/sample_profiles/` exists.
+2. The file `tests/fixtures/sample_profiles/basic_profile.json` exists and is valid JSON.
+3. The JSON structure matches the real domain models (Profile, IngestedSource, repo metadata keys).
+4. It contains a realistic portfolio: GitHub username, resume text, and two repo objects with realistic metadata.
+5. `python -c "import json; json.load(open('tests/fixtures/sample_profiles/basic_profile.json'))"` succeeds (parses without error).
+6. The fixture could be fed through `RepoAnalyzer.parse()` without raising exceptions.
+
+### Part 2 — Tier Fit
+
+**Is the tier a realistic match for where I am right now?**
+
+  **Yes, Tier 1 is the right choice.** This is:
+- **Self-contained** — the change lives in one directory (`tests/fixtures/sample_profiles/`).
+- **Localized** — does not require changes to production code, only data and possibly a test helper.
+- **Does not require full-system understanding** — I learn the domain models as I design the JSON, but I do not modify any business logic.
+- **Well-scoped** — 1–2 hours of focused work (author JSON, validate schema, test parsing).
+
+### Part 3 — Codebase Readiness
+
+**Can I find the relevant code?**
+
+  **Yes.** I've located and read:
+- `core/models/profile.py` — the Profile model schema.
+- `core/models/ingested_source.py` — IngestedSource schema.
+- `ingestion/parsers/repo_analyzer.py` — the RepoAnalyzer that expects repo-metadata keys like `stargazers_count`, `readme_content`, `pushed_at`, `html_url`.
+- `scripts/run_evals.py` — the only consumer (a TODO, not implemented yet).
+- `scripts/seed_db.py` — canonical "realistic portfolio" example with sample review narratives.
+- `tests/conftest.py` — existing fixture patterns.
+
+**Do I understand the surrounding code well enough to change it safely?**
+
+  **Yes.** The surrounding context shows:
+- Fixtures are small, committed JSON or Python objects used for testing.
+- The `RepoAnalyzer` parser expects `source_url`, `language`, `stargazers_count`, `forks_count`, `open_issues_count`, `readme_content`, `pushed_at`, `html_url` as keys in a repo-metadata dict.
+- `seed_db.py` shows realistic profile narratives (e.g., "Jane Doe with 12 repos, strong README documentation").
+- The fixture is meant to be **read** (not mutated), so it should be static JSON.
+
+**Have I read the relevant test file?**
+
+ **Partial.** I've read `tests/conftest.py` and noted the fixture patterns (using `@pytest.fixture`). However:
+- `tests/integration/` is empty (no tests to read).
+- The "consumer tests" that would use this fixture **do not yet exist**.
+- My constraint is "don't modify tests," so if I add a loader to `conftest.py`, it will be a **fixture definition** (not a test), which is technically allowed — but this is a gray area I should clarify.
+
+### Part 4 — Scope and Time
+
+**How many others are already working on this issue?**
+
+  **Checked.** No comments on the GitHub issue yet, and I have not looked up the cohort ledger, but Tier 1 `good first issue` tags typically have a reasonable claim window. I will comment on the issue to claim it before pushing my first commit.
+
+**Is the scope realistic for Weeks 8–9?**
+
+  **Yes.** This is a 1–2 hour task (Tier 1). I have two weeks (Weeks 8–9 implementation, Week 7 planning). The JSON authoring is the bulk; validation is straightforward. No external APIs, no complex business logic.
+
+**Are there any blockers or dependencies?**
+
+ **One blocker to discuss; no hard dependencies:**
+- **Blocker (worth clarifying):** The issue says "multiple integration tests were skipped," but `tests/integration/` is empty — no skipped tests exist. Restoring the fixture alone does **not** un-skip anything until a consumer test is written. **Question for maintainer:** Is the scope data-only, or data + a minimal loader test in `conftest.py` or `tests/integration/test_profile_fixture.py`? This affects whether I modify `conftest.py`.
+- **No hard blockers:** No git branches are in conflict, no dependencies on unresolved issues.
+
+---
+
+## Repository Exploration Summary
+
+**Architecture:** Five backend subsystems (API, Ingestion, RAG, Agent, Safety) + React frontend. Domain models in `core/models/`, services in `core/services/`. The ingestion pipeline is: parse → chunk → embed → store.
+
+**Tests:** Unit tests in `tests/unit/` (24 files), integration tests in `tests/integration/` (**empty**), shared fixtures in `tests/conftest.py`. Pytest markers: `unit`, `integration`, `benchmark`, `security`.
+
+**Fixtures:** Currently **none** — `tests/fixtures/` does not exist.
+
+**References to `basic_profile.json`:**
+- `scripts/issues_manifest.json` — the issue definition (manifest ID G-01).
+- `scripts/run_evals.py:8` — TODO comment: *"Load benchmark portfolios from `tests/fixtures/sample_profiles/`"*.
+
+**No prior version exists:** `git log --all` shows the fixture **never existed** in this repo's history — you must author the JSON from scratch, not recover a deleted blob.
+
+---
+
+## Files I Will Likely Modify (Week 8)
+
+| File | Why | Status |
+|---|---|---|
+| `tests/fixtures/sample_profiles/basic_profile.json` | **New** — the fixture itself. | Create |
+| `tests/fixtures/sample_profiles/` | **New dir** — must be created (does not exist). | Create |
+| `tests/conftest.py` | **Possible** — add a `sample_profile` fixture loader to match `sample_resume_text` / `sample_readme_text` style. Depends on maintainer clarification. | Discuss scope |
+| `scripts/run_evals.py` | **Reference only** — its TODO documents the contract; likely untouched by this issue. | Read-only |
+
+---
+
+## Week 8 Implementation Roadmap (Prepared, Not Yet Executed)
+
+**Expected JSON structure (draft):**
+```jsonc
+{
+  "github_username": "janedoe",
+  "portfolio_url": "https://janedoe.dev",
+  "resume": {
+    "filename": "jane_doe_resume.md",
+    "text": "Jane Doe — Software Engineer ...\nSkills: Python, FastAPI, React ..."
+  },
+  "repositories": [
+    {
+      "name": "portfolio-tracker",
+      "description": "A tool for tracking portfolio progress",
+      "language": "Python",
+      "html_url": "https://github.com/janedoe/portfolio-tracker",
+      "stargazers_count": 12,
+      "forks_count": 2,
+      "open_issues_count": 1,
+      "pushed_at": "2026-05-01T12:00:00Z",
+      "readme_content": "# Portfolio Tracker\n..."
+    },
+    { "name": "weather-app", "language": "TypeScript", ... }
+  ]
+}
+```
+
+**Validation steps:**
+1. JSON parses: `python -c "import json; json.load(open(...))"`.
+2. Keys match `RepoAnalyzer` expectations: feed each repo dict through `.parse()` in REPL, confirm `has_readme`, `star_count` populate.
+3. `make check` passes (linter won't touch JSON, but confirms no other breakage).
+4. `make eval` runs without import errors (stub endpoint, so "full eval" is blocked).
+
+**Edge cases to consider:**
+- DateTime format (ISO 8601 with `Z` suffix).
+- One repo with README + tests + CI, one without (exercises code branches).
+- Realistic but fictional identity (no real person, no PII — Safety layer scrubs PII anyway).
+- Windows line endings: commit with LF (check `.gitattributes` / `core.autocrlf`).
+
+---
+
+## Open Question for Maintainer
+
+Opened as comment on Issue #106:
+
+> The issue says "multiple integration tests were skipped," but `tests/integration/` is currently empty. Restoring the fixture alone will not un-skip any tests until a consumer test exists. **Should the scope of this issue be:**
+> - **Data-only:** Restore `tests/fixtures/sample_profiles/basic_profile.json` only?
+> - **Data + loader test:** Data file + a minimal loader test in `tests/integration/test_profile_fixture.py` or a helper fixture in `tests/conftest.py`?
+>
+> (I'm respecting the constraint "don't modify tests," so if you want a loader, I'd add a fixture definition, not test logic.)
+
