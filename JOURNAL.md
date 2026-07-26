@@ -188,3 +188,21 @@ Opened as comment on Issue #106:
 >
 > (I'm respecting the constraint "don't modify tests," so if you want a loader, I'd add a fixture definition, not test logic.)
 
+
+## Week 8 — Reproduction & solution planning
+
+**Reproduction commit link:** https://github.com/april-hpxd/pathreview/blob/106-restore-sample-profile-fixture/REPRODUCTION.md
+
+**Reproduction summary:**
+
+Investigated Issue #106 by searching the repository for `basic_profile.json` and `sample_profiles`. Confirmed that the `tests/fixtures/` directory and the expected `basic_profile.json` fixture are missing. The repository currently contains references to the intended fixture in the evaluation pipeline and issue manifest, but no committed fixture data exists, preventing benchmark portfolio data from being loaded.
+
+**PLAN.md link:**
+https://github.com/april-hpxd/pathreview/blob/106-restore-sample-profile-fixture/PLAN.md
+
+**Walkthrough video**
+https://www.loom.com/share/14d5e8797f534bc96cfb4?sid=be7b43c36c2c-7534-8c8a-a2a149e378ec
+
+**Blockers or open questions:**
+
+During repository investigation, I found that the repository does not currently contain the `tests/fixtures/` directory or any integration tests that directly consume `basic_profile.json`. Before implementation, I plan to verify whether restoring the JSON fixture alone is sufficient or whether an additional fixture loader is expected. The current plan assumes this is a data-only restoration unless further guidance indicates otherwise.
