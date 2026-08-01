@@ -206,3 +206,38 @@ https://www.loom.com/share/14d5e8797f534bc96cfb4?sid=be7b43c36c2c-7534-8c8a-a2a1
 **Blockers or open questions:**
 
 During repository investigation, I found that the repository does not currently contain the `tests/fixtures/` directory or any integration tests that directly consume `basic_profile.json`. Before implementation, I plan to verify whether restoring the JSON fixture alone is sufficient or whether an additional fixture loader is expected. The current plan assumes this is a data-only restoration unless further guidance indicates otherwise.
+
+## Week 9 — Solution building & PR submission
+### Check-in 1 (mid-week)
+
+**Current progress:**
+
+Implemented the solution outlined in PLAN.md by restoring the missing tests/fixtures/sample_profiles/basic_profile.json fixture. Investigated the repository to determine the expected JSON schema from the project's domain models and parser implementations, then created a realistic sample developer profile containing a GitHub username, resume information, and two repositories. The reproduction, investigation, and implementation tasks from the solution plan have been completed.
+
+**Next steps:**
+
+Run the project's validation commands (make check and make test-unit), review the implementation against the project's contribution standards, open the pull request, request peer or mentor feedback, and address any feedback before final submission.
+
+**Blockers:**
+
+### Check-in 2 (end of week)
+
+**PR link:**
+https://github.com/april-hpxd/pathreview/pull/1 
+
+**Branch:**
+106-restore-sample-profile-fixture
+
+**What you built:**
+
+Restored the missing tests/fixtures/sample_profiles/basic_profile.json fixture required by Issue #106. The fixture contains a realistic sample portfolio with a GitHub username, resume information, and repository metadata that aligns with the project's domain models and evaluation pipeline expectations.
+
+**Tests added or updated:**
+
+Restored the shared test fixture used by the project's evaluation workflow. No application logic was modified; the fixture was structured to match the expected schema inferred from the repository's models and parser implementations.
+
+**Self-review confirmation:**
+[X] make check passes  [X] make test-unit passes
+
+**Draft PR feedback received from:**
+none
