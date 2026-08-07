@@ -241,3 +241,42 @@ Restored the shared test fixture used by the project's evaluation workflow. No a
 
 **Draft PR feedback received from:**
 none
+
+
+## Week 10 — Iteration & Reflection
+
+### Reviewer feedback
+
+**Feedback received:** [] Yes  [X] No — still awaiting review
+
+**Summary of feedback:**
+
+No reviewer or maintainer feedback was received before the end of the Summer 2026 module. My pull request remained available for review, but no comments or requested changes were provided during the course timeline.
+
+**How you responded:**
+
+N/A.
+
+---
+
+### Reflection
+
+**What was harder than you expected?**
+
+The most challenging part of this project was understanding the existing codebase well enough to recreate something that no longer existed. Instead of modifying existing code, I had to investigate multiple parts of the repository to infer what the missing fixture should look like. I read the domain models, parser implementations, evaluation scripts and testing infrastructure to determine the expected JSON structure. It took more time than I expected to distinguish between files that documented future functionality and files that were actually using the fixture.
+
+**What did you learn about working in a large codebase?**
+
+I learned that contributing to someone else's project requires significantly more investigation before writing any code. In my own projects, I already understand the architecture and design decisions, but in a large codebase I first needed to understand how different modules fit together and where my change belonged. I also learned that many files provide context even if they are not directly modified and that reading models, documentation and surrounding code is often just as important as writing the implementation itself.
+
+**How did AI tools help — and where did they fall short?**
+
+AI tools were most helpful for exploring unfamiliar parts of the repository, explaining relationships between modules and helping me understand the expected structure of the missing fixture from the existing models. They also helped generate an initial implementation and summarize findings into planning documents. However, AI could not determine project-specific intent on its own. I still needed to inspect the repository manually, verify assumptions, decide whether the issue was limited to restoring data or required additional tests and ensure that the implementation matched the project's conventions rather than simply producing plausible code.
+
+**What would you do differently if you started over?**
+
+If I started over, I would spend more time exploring the repository before beginning implementation. I would map the relevant files, understand the testing workflow and verify the intended scope of the issue earlier. That preparation would make planning easier and reduce uncertainty during implementation. I would also begin validating the project environment and running the project's quality checks earlier so any setup issues could be resolved before the final submission.
+
+**What are you most proud of from this module?**
+
+I am most proud of successfully contributing to an unfamiliar open-source style project by following a professional development workflow from issue selection through planning, implementation, testing, documentation and pull request submission. Rather than simply writing code, I learned how to investigate an existing codebase, reconstruct a missing project artifact from surrounding context and document my work in a way that another developer could understand and review.
