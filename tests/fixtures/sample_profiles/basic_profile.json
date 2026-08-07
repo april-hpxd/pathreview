@@ -1,0 +1,34 @@
+{
+  "github_username": "alexchen-dev",
+  "portfolio_url": "https://alexchen.io",
+  "resume": {
+    "filename": "alex_chen_resume.md",
+    "text": "# Alex Chen\n**Backend & Full-Stack Engineer**\n\nEmail: alex@example.com | GitHub: github.com/alexchen-dev | LinkedIn: linkedin.com/in/alexchen\n\n## Professional Summary\nResults-driven backend engineer with 3 years of experience building scalable Python/TypeScript applications. Strong foundation in REST APIs, database design, and cloud infrastructure. Passionate about clean code and mentoring junior developers.\n\n## Experience\n\n### Senior Backend Engineer at TechCorp (2024–Present)\n- Architected and deployed a distributed task queue system handling 100K+ jobs/day using Python and Redis\n- Reduced API latency by 40% through query optimization and caching strategies\n- Led code reviews and mentored 2 junior engineers on backend best practices\n- Tech Stack: Python, FastAPI, PostgreSQL, Redis, Docker, Kubernetes\n\n### Full-Stack Engineer at StartupXYZ (2022–2024)\n- Built and maintained 5+ production services serving 50K+ active users\n- Developed React dashboard for real-time analytics with TypeScript\n- Implemented CI/CD pipelines using GitHub Actions, reducing deployment time from 30 min to 5 min\n- Tech Stack: Python, Node.js, React, PostgreSQL, AWS, GitHub Actions\n\n### Junior Developer at WebServices Inc. (2021–2022)\n- Developed REST APIs using Django REST framework\n- Fixed 40+ production bugs and improved application stability\n- Participated in Agile ceremonies and contributed to sprint planning\n- Tech Stack: Python, Django, MySQL, HTML/CSS\n\n## Education\n\n**B.S. Computer Science** — State University (2021)\n- GPA: 3.7/4.0\n- Dean's List (2019–2021)\n- Awards: Best Senior Capstone Project (distributed systems simulation in Rust)\n\n## Technical Skills\n\n**Languages:** Python, TypeScript, JavaScript, Rust, SQL\n**Frameworks:** FastAPI, Django, React, Express.js\n**Databases:** PostgreSQL, Redis, MongoDB, Elasticsearch\n**DevOps:** Docker, Kubernetes, GitHub Actions, AWS (EC2, S3, RDS)\n**Tools:** Git, Linux, Pytest, Jest, Postman\n\n## Recent Projects & Contributions\n\n- **AsyncTask** (Personal, 2024): Open-source Python library for distributed task scheduling. 450+ stars on GitHub.\n- **Portfolio Dashboard** (2023): Real-time analytics dashboard built with React + TypeScript. Deployed to production with 99.9% uptime.\n- **Open Source:** Contributed to 3 Python projects including bug fixes and feature enhancements. Active in community discussions.\n\n## Certifications\n\n- AWS Certified Solutions Architect - Associate (2023)\n- Python Professional (DataCamp, 2022)\n"
+  },
+  "repositories": [
+    {
+      "name": "asynctask",
+      "description": "Python library for distributed task scheduling with Redis backend. Supports job retries, scheduling, and monitoring.",
+      "language": "Python",
+      "html_url": "https://github.com/alexchen-dev/asynctask",
+      "stargazers_count": 450,
+      "forks_count": 28,
+      "open_issues_count": 3,
+      "pushed_at": "2026-06-15T14:30:00Z",
+      "readme_content": "# AsyncTask\n\n[![CI/CD](https://github.com/alexchen-dev/asynctask/workflows/CI/badge.svg)](https://github.com/alexchen-dev/asynctask/actions)\n[![PyPI version](https://badge.fury.io/py/asynctask.svg)](https://pypi.org/project/asynctask/)\n[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)\n\nA robust, production-ready distributed task queue library for Python with Redis backend.\n\n## Features\n\n- **Distributed Execution**: Run tasks across multiple worker processes\n- **Job Scheduling**: Schedule tasks to run at specific times or intervals\n- **Automatic Retries**: Configurable retry logic with exponential backoff\n- **Task Monitoring**: Built-in dashboard and logging for task status\n- **Type-Safe**: Full type hints for better IDE support\n- **Well-Tested**: 85% test coverage with pytest\n\n## Installation\n\n```bash\npip install asynctask\n```\n\n## Quick Start\n\n```python\nfrom asynctask import TaskQueue\n\nqueue = TaskQueue(redis_url=\"redis://localhost:6379\")\n\n@queue.task\ndef send_email(recipient: str, subject: str) -> bool:\n    # Send email logic here\n    return True\n\n# Queue a task\nsend_email.delay(\"user@example.com\", \"Welcome!\")\n\n# Or schedule for later\nsend_email.apply_async(\n    args=(\"user@example.com\", \"Welcome!\"),\n    countdown=3600  # Run in 1 hour\n)\n```\n\n## Documentation\n\nFull documentation available at [https://asynctask.readthedocs.io](https://asynctask.readthedocs.io)\n\n## Development\n\n```bash\ngit clone https://github.com/alexchen-dev/asynctask\ncd asynctask\npip install -e \".[dev]\"\npytest  # Run tests\nmake coverage  # Check coverage\n```\n\n## Contributing\n\nContributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.\n\n## License\n\nMIT License - see LICENSE file for details.\n",
+      "file_structure": "README.md, setup.py, LICENSE, .gitignore, asynctask/__init__.py, asynctask/queue.py, asynctask/worker.py, asynctask/scheduler.py, asynctask/decorators.py, asynctask/exceptions.py, tests/__init__.py, tests/test_queue.py, tests/test_worker.py, tests/test_scheduler.py, tests/conftest.py, .github/workflows/ci.yml, .github/workflows/release.yml, docs/index.md, docs/api.md, docs/examples.md, CONTRIBUTING.md, CHANGELOG.md, .pre-commit-config.yaml, pyproject.toml"
+    },
+    {
+      "name": "portfolio-dashboard",
+      "description": "Real-time portfolio analytics dashboard built with React and TypeScript. Early-stage side project, not yet production-hardened.",
+      "language": "TypeScript",
+      "html_url": "https://github.com/alexchen-dev/portfolio-dashboard",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-03-02T18:45:00Z",
+      "readme_content": "",
+      "file_structure": "package.json, tsconfig.json, vite.config.ts, src/main.tsx, src/App.tsx, src/components/Dashboard.tsx, src/components/MetricCard.tsx, src/components/Chart.tsx, src/pages/Home.tsx, src/styles/globals.css, .gitignore"
+    }
+  ]
+}
